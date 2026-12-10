@@ -5,18 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Riko Perros Express – Los mejores perros calientes y hamburguesas en Sabaneta, Antioquia." />
     <meta name="theme-color" content="#E8450A" />
-    <title>Riko Perros Express</title>
+    <title>Riko Perros — Menú</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
-
-    <!-- CSS principal -->
-    <link rel="stylesheet" href="./src/style.css" />
   </head>
 
-  <body class="bg-white text-gray-900 font-body">
+  <body class="bg-white text-gray-900 font-body pt-16">
 
     <!-- NAVBAR -->
     <header id="navbar" class="fixed top-0 left-0 z-50 bg-white transition-shadow duration-300 w-full">
@@ -42,7 +39,7 @@
         <!-- Botón CTA + hamburger -->
         <div class="flex items-center gap-1">
           <button
-            onclick="abrirWhatsApp()"
+            data-wpp onclick="abrirWhatsApp()"
             class="hidden sm:flex btn-orange text-sm px-6 py-1 md:px-5">
             Pedir ahora
           </button>
@@ -69,7 +66,7 @@
           <a href="#nosotros"  onclick="cerrarMenuMovil()" class="nav-link py-2.5 border-b border-gray-50">Nosotros</a>
           <a href="#ubicacion" onclick="cerrarMenuMovil()" class="nav-link py-2.5 border-b border-gray-50">Ubicación</a>
           <a href="#contacto"  onclick="cerrarMenuMovil()" class="nav-link py-2.5">Contacto</a>
-          <button onclick="abrirWhatsApp(); cerrarMenuMovil();" class="btn-orange mt-3 py-3 text-sm w-full">
+          <button data-wpp onclick="abrirWhatsApp(); cerrarMenuMovil();" class="btn-orange mt-3 py-3 text-sm w-full">
             Pedir ahora
           </button>
         </div>
@@ -77,27 +74,38 @@
     </header>
 
     <!-- HERO -->
-    <section id="inicio">
+    <section id="inicio" class="scroll-mt-16 px-5 py-16 text-center">
+      <h2 class="font-display text-2xl font-bold uppercase text-brand-dark">Riko Perros Express</h2>
+      <p class="mt-2 text-sm text-gray-600">Próximamente</p>
     </section>
 
     <!-- MENÚ -->
-    <section id="menu">
+    <section id="menu" class="scroll-mt-16 px-5 py-16 text-center bg-brand-bg">
+      <h2 class="font-display text-2xl font-bold uppercase text-brand-dark">Menú</h2>
+      <p class="mt-2 text-sm text-gray-600">Próximamente</p>
     </section>
 
     <!-- ¿POR QUÉ ELEGIRNOS? -->
-    <section id="nosotros">
+    <section id="nosotros" class="scroll-mt-16 px-5 py-16 text-center">
+      <h2 class="font-display text-2xl font-bold uppercase text-brand-dark">Nosotros</h2>
+      <p class="mt-2 text-sm text-gray-600">Próximamente</p>
     </section>
 
     <!-- UBICACIÓN -->
-    <section id="ubicacion">
+    <section id="ubicacion" class="scroll-mt-16 px-5 py-16 text-center bg-brand-bg">
+      <h2 class="font-display text-2xl font-bold uppercase text-brand-dark">Ubicación</h2>
+      <p class="mt-2 text-sm text-gray-600">Próximamente</p>
     </section>
 
     <!-- CONTACTO -->
-    <section id="contacto">
+    <section id="contacto" class="scroll-mt-16 px-5 py-16 text-center">
+      <h2 class="font-display text-2xl font-bold uppercase text-brand-dark">Contacto</h2>
+      <p class="mt-2 text-sm text-gray-600">Próximamente</p>
     </section>
 
     <!-- FOOTER -->
-    <footer id="footer">
+    <footer id="footer" class="px-5 py-6 text-center text-xs text-gray-600 border-t border-gray-100">
+      <p>Powered by KUKU</p>
     </footer>
 
     <!-- JS principal -->
