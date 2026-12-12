@@ -6,9 +6,16 @@ export function h(tag, attrs = {}, ...children) {
     if (k === 'class') el.className = v
     else el.setAttribute(k, v === true ? '' : v)
   }
-  for (const c of children.flat()) {
-    if (c == null || c === false) continue
-    el.append(c.nodeType ? c : document.createTextNode(c))
-  }
+  put(el, ...children)
   return el
+}
+
+// Único punto de entrada para añadir hijos: Element.append convertiría null/false
+// (resultado de `cond && nodo`) en los textos "null"/"false".
+export function put(parent, ...children) {
+  for (const c of children.flat(Infinity)) {
+    if (c == null || c === false || c === true) continue
+    parent.append(c.nodeType ? c : document.createTextNode(String(c)))
+  }
+  return parent
 }

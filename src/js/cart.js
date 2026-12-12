@@ -1,6 +1,6 @@
 // Carrito en memoria: la página es de consulta, no guarda pedidos en ningún servidor.
 import site from '@site-data'
-import { h } from './dom.js'
+import { h, put } from './dom.js'
 import { formatCOP, visibleCategories } from './site-utils.js'
 
 const catalog = new Map()
@@ -21,7 +21,7 @@ function render() {
   bar.replaceChildren()
   if (!lines.length) return
   const count = lines.reduce((s, l) => s + l.qty, 0)
-  bar.append(
+  put(bar,
     h('p', { class: 'cart-summary', 'aria-live': 'polite' },
       `${count} ${count === 1 ? 'producto' : 'productos'} · ${formatCOP(cartTotal(), site.business.currency)}`),
     h('div', { class: 'flex gap-2' },

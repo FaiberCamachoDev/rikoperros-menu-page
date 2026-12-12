@@ -1,6 +1,6 @@
 // Pinta las secciones a partir de src/data/site.json. Sección sin datos = sección oculta.
 import site from '@site-data'
-import { h } from './dom.js'
+import { h, put } from './dom.js'
 import { DAY_LABEL, formatCOP, isE164, visibleCategories } from './site-utils.js'
 
 const { business: b, hero, about, address: a, social } = site
@@ -17,12 +17,12 @@ function renderBrand() {
   const brand = $('brand')
   brand.setAttribute('aria-label', `${b.name}, inicio`)
   if (b.logo && b.logoWidth > 0 && b.logoHeight > 0) {
-    brand.append(img(b.logo, b.logoWidth, b.logoHeight, `Logo de ${b.name}`, 'h-10 w-auto', true))
+    put(brand, img(b.logo, b.logoWidth, b.logoHeight, `Logo de ${b.name}`, 'h-10 w-auto', true))
     return
   }
   const words = b.name.trim().split(/\s+/)
   const last = words.length > 1 ? words.pop() : ''
-  brand.append(h('span', { class: 'font-display font-bold text-xl uppercase tracking-wide' },
+  put(brand, h('span', { class: 'font-display font-bold text-xl uppercase tracking-wide' },
     h('span', { class: 'text-brand-dark' }, words.join(' ')),
     last && ' ',
     last && h('span', { class: 'text-brand-accent' }, last)))
@@ -33,7 +33,7 @@ function renderHero() {
   const s = $('inicio')
   const title = hero.title || b.name
   const sub = hero.subtitle || b.slogan
-  s.append(
+  put(s, 
     hero.image && hero.imageWidth > 0 && hero.imageHeight > 0
       ? img(hero.image, hero.imageWidth, hero.imageHeight, hero.imageAlt, 'mx-auto mb-6 w-full max-w-2xl rounded-2xl h-auto', true)
       : null,
@@ -48,13 +48,13 @@ function renderHero() {
 function renderMenu() {
   if (!cats.length) return false
   const s = $('menu')
-  s.append(sectionTitle('menu', 'Menú'))
+  put(s, sectionTitle('menu', 'Menú'))
   if (cats.length > 1) {
-    s.append(h('nav', { class: 'mt-4 flex flex-wrap justify-center gap-2', 'aria-label': 'Categorías' },
+    put(s, h('nav', { class: 'mt-4 flex flex-wrap justify-center gap-2', 'aria-label': 'Categorías' },
       cats.map((c) => h('a', { href: `#cat-${c.id}`, class: 'chip' }, c.name))))
   }
   for (const c of cats) {
-    s.append(h('div', { class: 'mt-10 max-w-5xl mx-auto' },
+    put(s, h('div', { class: 'mt-10 max-w-5xl mx-auto' },
       h('h3', { id: `cat-${c.id}`, class: 'scroll-mt-20 font-display text-xl font-semibold uppercase text-brand-dark mb-4' }, c.name),
       h('ul', { class: 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3' }, c.items.map((it) => {
         const priced = typeof it.price === 'number'
@@ -76,7 +76,7 @@ function renderMenu() {
 function renderAbout() {
   if (!about.text && !about.highlights?.length) return false
   const s = $('nosotros')
-  s.append(
+  put(s, 
     sectionTitle('nosotros', about.title || 'Nosotros'),
     about.text && h('p', { class: 'mt-4 max-w-2xl mx-auto text-center text-gray-700' }, about.text),
     about.highlights?.length > 0 && h('ul', { class: 'mt-8 max-w-4xl mx-auto grid gap-4 sm:grid-cols-3' },
@@ -95,7 +95,7 @@ function renderLocation() {
   const hasSchedule = site.schedule?.length > 0
   if (!hasAddr && !hasSchedule && !a.mapEmbedUrl) return false
   const s = $('ubicacion')
-  s.append(sectionTitle('ubicacion', 'Ubicación'),
+  put(s, sectionTitle('ubicacion', 'Ubicación'),
     h('div', { class: 'mt-6 max-w-4xl mx-auto grid gap-6 md:grid-cols-2' },
       h('div', { class: 'text-center md:text-left' },
         hasAddr && h('p', { class: 'text-gray-800' }, [a.street, a.locality, a.region].filter(Boolean).join(', ')),
@@ -119,7 +119,7 @@ function renderContact() {
     social.tiktok && { label: 'TikTok', href: social.tiktok },
   ].filter(Boolean)
   if (!links.length) return false
-  $('contacto').append(sectionTitle('contacto', 'Contacto'),
+  put($('contacto'), sectionTitle('contacto', 'Contacto'),
     h('ul', { class: 'mt-6 flex flex-wrap justify-center gap-3' }, links.map((l) =>
       h('li', {}, h('a', { href: l.href, class: 'chip', ...(l.href.startsWith('http') && { target: '_blank', rel: 'noopener' }) }, l.label)))))
   return true
@@ -139,6 +139,6 @@ for (const [id] of shown) $(id).hidden = false
 
 const navLinks = (cls, onClick) =>
   [['inicio', 'Inicio'], ...shown].map(([id, label]) => h('a', { href: `#${id}`, class: cls, ...(onClick && { 'data-close-menu': '' }) }, label))
-$('nav-desktop').append(...navLinks('nav-link').slice(1))
-$('nav-mobile').append(...navLinks('nav-link py-3 border-b border-gray-100', true))
+put($('nav-desktop'), ...navLinks('nav-link').slice(1))
+put($('nav-mobile'), ...navLinks('nav-link py-3 border-b border-gray-100', true))
 if (!shown.length) $('nav-desktop').hidden = true

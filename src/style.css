@@ -91,7 +91,7 @@ img { max-width: 100%; height: auto; }
 }
 .skip-link:focus { top: 8px; }
 
-.menu-card {
+.menu-card { min-width: 0; overflow-wrap: anywhere;
   background: #fff; border-radius: 16px; padding: 16px;
   box-shadow: 0 1px 8px rgba(0, 0, 0, 0.08);
 }
