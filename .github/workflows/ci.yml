@@ -1,0 +1,28 @@
+name: ci
+
+# Solo valida; no publica nada. main no se valida aqui: llega por PR desde dev.
+on:
+  pull_request:
+    branches: [dev]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Build produccion (sin noindex ni PREVIEW)
+        run: |
+          npm run build
+          ! grep -qiE 'noindex|preview-badge' dist/index.html
+      - name: Build preview (con noindex y PREVIEW)
+        run: |
+          PUBLIC_ENV=preview npm run build
+          grep -q 'noindex, nofollow' dist/index.html
+          grep -q 'preview-badge' dist/index.html
+          grep -q 'X-Robots-Tag' dist/_headers

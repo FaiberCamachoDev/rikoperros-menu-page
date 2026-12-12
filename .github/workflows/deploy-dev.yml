@@ -1,0 +1,30 @@
+name: deploy-dev
+
+# Ambiente de pruebas: SOLO push a dev. main (produccion) no pasa por aqui.
+# INACTIVO hasta que exista el destino de pruebas: se activa definiendo la
+# variable de repo CF_PAGES_PROJECT_DEV y los secretos CLOUDFLARE_API_TOKEN y
+# CLOUDFLARE_ACCOUNT_ID (ver README, seccion Ambientes). Decision pendiente de Faiber.
+on:
+  push:
+    branches: [dev]
+
+jobs:
+  deploy:
+    if: ${{ vars.CF_PAGES_PROJECT_DEV != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env:
+          PUBLIC_ENV: preview
+      - name: Publicar en el destino de pruebas
+        run: npx --yes wrangler@4 pages deploy dist --project-name="${{ vars.CF_PAGES_PROJECT_DEV }}" --branch=dev
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

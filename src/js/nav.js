@@ -1,34 +1,29 @@
-// ── Elementos del DOM ──
 const navbar       = document.getElementById('navbar')
 const mobileMenu   = document.getElementById('mobile-menu')
 const btnHamburger = document.getElementById('btn-hamburger')
 const iconOpen     = document.getElementById('icon-open')
 const iconClose    = document.getElementById('icon-close')
 
-// ── Estado ──
 let menuAbierto = false
 
-// ── Sombra al hacer scroll ──
 window.addEventListener('scroll', () => {
   navbar.classList.toggle('scrolled', window.scrollY > 10)
 }, { passive: true })
 
-// ── Toggle menú móvil ──
-btnHamburger.addEventListener('click', () => {
-  menuAbierto = !menuAbierto
-
-  mobileMenu.style.maxHeight = menuAbierto
-    ? mobileMenu.scrollHeight + 'px'
-    : '0'
-
-  iconOpen.classList.toggle('hidden', menuAbierto)
-  iconClose.classList.toggle('hidden', !menuAbierto)
-})
-
-// ── Cerrar menú móvil (usado desde los links) ──
-window.cerrarMenuMovil = () => {
-  menuAbierto = false
-  mobileMenu.style.maxHeight = '0'
-  iconOpen.classList.remove('hidden')
-  iconClose.classList.add('hidden')
+function setMenu(abierto) {
+  menuAbierto = abierto
+  mobileMenu.hidden = !abierto
+  mobileMenu.style.maxHeight = abierto ? mobileMenu.scrollHeight + 'px' : '0'
+  btnHamburger.setAttribute('aria-expanded', String(abierto))
+  btnHamburger.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú')
+  iconOpen.classList.toggle('hidden', abierto)
+  iconClose.classList.toggle('hidden', !abierto)
 }
+
+btnHamburger.addEventListener('click', () => setMenu(!menuAbierto))
+mobileMenu.addEventListener('click', (e) => {
+  if (e.target.closest('[data-close-menu], [data-wpp]')) setMenu(false)
+})
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && menuAbierto) { setMenu(false); btnHamburger.focus() }
+})

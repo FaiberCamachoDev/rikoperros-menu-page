@@ -1,0 +1,58 @@
+{
+  "business": {
+    "name": "Riko Perros Express",
+    "slogan": "Los mejores perros calientes y hamburguesas en Sabaneta",
+    "description": "Riko Perros Express – Los mejores perros calientes y hamburguesas en Sabaneta, Antioquia.",
+    "logo": "",
+    "logoWidth": 0,
+    "logoHeight": 0,
+    "url": "https://rikomenu.kukustudio.com.co",
+    "email": "",
+    "cuisine": ["Perros calientes", "Hamburguesas"],
+    "priceRange": "",
+    "currency": "COP"
+  },
+  "whatsapp": {
+    "number": "",
+    "greeting": "Hola, quiero hacer un pedido en Riko Perros Express."
+  },
+  "hero": {
+    "title": "",
+    "subtitle": "",
+    "image": "",
+    "imageWidth": 0,
+    "imageHeight": 0,
+    "imageAlt": ""
+  },
+  "about": {
+    "title": "Nosotros",
+    "text": "",
+    "highlights": []
+  },
+  "address": {
+    "street": "",
+    "locality": "Sabaneta",
+    "region": "Antioquia",
+    "postalCode": "",
+    "country": "CO",
+    "mapsUrl": "",
+    "mapEmbedUrl": "",
+    "latitude": null,
+    "longitude": null
+  },
+  "schedule": [],
+  "phone": "",
+  "social": {
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
+  },
+  "seo": {
+    "ogImage": "/og-image.png",
+    "ogImageWidth": 1200,
+    "ogImageHeight": 630,
+    "ogImageAlt": "Riko Perros Express - perros calientes y hamburguesas en Sabaneta",
+    "locale": "es_CO"
+  },
+  "categories": []
+}
