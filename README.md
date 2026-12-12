@@ -23,6 +23,13 @@ Para actualizar:
 
 Si se sube como zip, crearlo con `tar -a -c -f menu.zip -C dist .` (rutas con `/`). No usar `Compress-Archive` de PowerShell 5.1: mete rutas con `\` y rompe `/assets`.
 
-## Pendiente de contenido
+## Contenido
 
-Precios, `WHATSAPP_NUMBER` en `src/js/wpp.js` (vacío, el botón "Pedir ahora" se oculta), logo, textos y horario.
+Todo el contenido de negocio vive en `src/data/site.json` (tipos documentados en `src/js/site-utils.js`). No hay que tocar HTML:
+
+- `whatsapp.number` en E.164 (`+573001234567`): sin número válido el botón "Pedir ahora" se oculta.
+- `categories[].items[]`: con `price` (COP enteros) aparece el botón "Agregar" y el pedido se arma en el mensaje de WhatsApp.
+- Una sección sin datos (menú, nosotros, ubicación, contacto) se oculta sola, igual que su enlace del menú.
+- Imágenes en `public/` con `imageWidth`/`imageHeight` y `imageAlt` (el build avisa si faltan).
+- El build genera SEO (Open Graph, Twitter, JSON-LD `Restaurant`), `sitemap.xml`, `robots.txt` y `manifest.webmanifest` desde el mismo JSON.
+- `SITE_DATA=ruta/otro.json npm run build` compila con un JSON de prueba sin tocar el real.

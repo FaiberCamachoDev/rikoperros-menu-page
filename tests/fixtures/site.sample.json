@@ -1,0 +1,125 @@
+{
+  "business": {
+    "name": "Riko Perros Express",
+    "slogan": "Los mejores perros calientes y hamburguesas en Sabaneta",
+    "description": "Riko Perros Express – Los mejores perros calientes y hamburguesas en Sabaneta, Antioquia.",
+    "logo": "",
+    "logoWidth": 0,
+    "logoHeight": 0,
+    "url": "https://rikomenu.kukustudio.com.co",
+    "email": "",
+    "cuisine": [
+      "Perros calientes",
+      "Hamburguesas"
+    ],
+    "priceRange": "",
+    "currency": "COP"
+  },
+  "whatsapp": {
+    "number": "+573001234567",
+    "greeting": "Hola, quiero hacer un pedido en Riko Perros Express."
+  },
+  "hero": {
+    "title": "",
+    "subtitle": "",
+    "image": "",
+    "imageWidth": 0,
+    "imageHeight": 0,
+    "imageAlt": ""
+  },
+  "about": {
+    "title": "Nosotros",
+    "text": "Perros y hamburguesas hechos al momento.",
+    "highlights": [
+      {
+        "title": "Fresco",
+        "text": "Ingredientes del día"
+      },
+      {
+        "title": "Rápido",
+        "text": "Listo en minutos"
+      }
+    ]
+  },
+  "address": {
+    "street": "Calle 70 Sur # 43A-10",
+    "locality": "Sabaneta",
+    "region": "Antioquia",
+    "postalCode": "",
+    "country": "CO",
+    "mapsUrl": "https://maps.google.com/?q=Sabaneta",
+    "mapEmbedUrl": "",
+    "latitude": 6.15,
+    "longitude": -75.61
+  },
+  "schedule": [
+    {
+      "days": [
+        "Mo",
+        "Tu",
+        "We",
+        "Th",
+        "Fr"
+      ],
+      "opens": "17:00",
+      "closes": "23:00"
+    },
+    {
+      "days": [
+        "Sa",
+        "Su"
+      ],
+      "opens": "16:00",
+      "closes": "00:00"
+    }
+  ],
+  "phone": "+573001234567",
+  "social": {
+    "instagram": "https://instagram.com/rikoperros",
+    "facebook": "",
+    "tiktok": ""
+  },
+  "seo": {
+    "ogImage": "/og-image.png",
+    "ogImageWidth": 1200,
+    "ogImageHeight": 630,
+    "ogImageAlt": "Riko Perros Express - perros calientes y hamburguesas en Sabaneta",
+    "locale": "es_CO"
+  },
+  "categories": [
+    {
+      "id": "perros",
+      "name": "Perros calientes",
+      "items": [
+        {
+          "id": "p1",
+          "name": "Perro Sencillo",
+          "description": "Pan, salchicha, salsas",
+          "price": 12000
+        },
+        {
+          "id": "p2",
+          "name": "Perro Especial Con Nombre Largo Para Probar Quiebre",
+          "description": "Con todo",
+          "price": 18500
+        },
+        {
+          "id": "p3",
+          "name": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "price": 9000
+        }
+      ]
+    },
+    {
+      "id": "hamb",
+      "name": "Hamburguesas",
+      "items": [
+        {
+          "id": "h1",
+          "name": "Clásica",
+          "price": 22000
+        }
+      ]
+    }
+  ]
+}

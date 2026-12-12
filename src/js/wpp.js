@@ -1,19 +1,24 @@
-// Número de WhatsApp en formato internacional sin "+" ni espacios (ej. "573001234567").
-// Pendiente de definir: mientras esté vacío, los botones "Pedir ahora" se ocultan.
-export const WHATSAPP_NUMBER = ''
+import site from '@site-data'
+import { cartLines } from './cart.js'
+import { buildOrderMessage, whatsappUrl } from './site-utils.js'
 
-const MENSAJE = 'Hola, quiero hacer un pedido en Riko Perros Express.'
-
-const urlWhatsApp = () =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(MENSAJE)}`
-
-window.abrirWhatsApp = () => {
-  if (!WHATSAPP_NUMBER) return
-  window.open(urlWhatsApp(), '_blank', 'noopener')
+const abrir = () => {
+  const url = whatsappUrl(site, buildOrderMessage(site.whatsapp, cartLines(), site.business.currency))
+  if (url) window.open(url, '_blank', 'noopener')
 }
 
-if (!WHATSAPP_NUMBER) {
+// Sin número válido (E.164) los botones "Pedir ahora" se ocultan en vez de apuntar a un wa.me roto.
+const valido = whatsappUrl(site, '') !== null
+
+function sincronizar() {
   document.querySelectorAll('[data-wpp]').forEach((el) => {
-    el.style.setProperty('display', 'none', 'important')
+    el.style.setProperty('display', valido ? '' : 'none', 'important')
+    if (valido) el.style.removeProperty('display')
   })
 }
+
+document.addEventListener('click', (e) => {
+  if (valido && e.target.closest('[data-wpp]')) abrir()
+})
+document.addEventListener('cart:rendered', sincronizar)
+sincronizar()

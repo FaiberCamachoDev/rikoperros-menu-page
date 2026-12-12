@@ -3,9 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Riko Perros Express – Los mejores perros calientes y hamburguesas en Sabaneta, Antioquia." />
-    <meta name="theme-color" content="#E8450A" />
-    <title>Riko Perros — Menú</title>
+    <title>%SITE_TITLE%</title>
+    <meta name="description" content="%SITE_DESCRIPTION%" />
+    <meta name="theme-color" content="#B93A08" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!--SITE_HEAD-->
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,101 +19,54 @@
   </head>
 
   <body class="bg-white text-gray-900 font-body pt-16">
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
 
     <!-- NAVBAR -->
     <header id="navbar" class="fixed top-0 left-0 z-50 bg-white transition-shadow duration-300 w-full">
       <div class="px-5 py-3 flex items-center justify-between gap-3">
+        <a href="#inicio" id="brand" class="flex shrink-0 items-center" aria-label="Inicio"></a>
 
-        <!-- Logo -->
-        <a href="#inicio" class="flex shrink-0">
-          <span class="font-display font-bold text-xl uppercase tracking-wide">
-            <span class="text-brand-dark">RIKO PERROS</span>
-            <span class="text-brand-orange">EXPRESS</span>
-          </span>
-        </a>
+        <nav id="nav-desktop" class="hidden md:flex items-center gap-7" aria-label="Principal"></nav>
 
-        <!-- Links desktop -->
-        <nav class="hidden md:flex items-center gap-7">
-          
-          <a href="#menu"      class="nav-link">Menú</a>
-          <a href="#nosotros"  class="nav-link">Nosotros</a>
-          <a href="#ubicacion" class="nav-link">Ubicación</a>
-          <a href="#contacto"  class="nav-link">Contacto</a>
-        </nav>
-
-        <!-- Botón CTA + hamburger -->
         <div class="flex items-center gap-1">
+          <button type="button" data-wpp class="hidden sm:flex btn-orange text-sm px-6 py-2 md:px-5">Pedir ahora</button>
           <button
-            data-wpp onclick="abrirWhatsApp()"
-            class="hidden sm:flex btn-orange text-sm px-6 py-1 md:px-5">
-            Pedir ahora
-          </button>
-          <button
-            id="btn-hamburger"
-            class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors"
-            aria-label="Abrir menú">
-            <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            id="btn-hamburger" type="button"
+            class="md:hidden p-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors"
+            aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+            <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
-            <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M6 18L18 6M6 6l12 12"/>
             </svg>
           </button>
         </div>
-
       </div>
 
-      <!-- Menú móvil -->
-      <div id="mobile-menu" class="md:hidden overflow-hidden max-h-0 transition-all duration-300 bg-white border-t border-gray-100">
-        <div class="max-w-7xl mx-auto px-5 py-3 flex flex-col gap-1">
-          <a href="#inicio"    onclick="cerrarMenuMovil()" class="nav-link py-2.5 border-b border-gray-50">Inicio</a>
-          <a href="#menu"      onclick="cerrarMenuMovil()" class="nav-link py-2.5 border-b border-gray-50">Menú</a>
-          <a href="#nosotros"  onclick="cerrarMenuMovil()" class="nav-link py-2.5 border-b border-gray-50">Nosotros</a>
-          <a href="#ubicacion" onclick="cerrarMenuMovil()" class="nav-link py-2.5 border-b border-gray-50">Ubicación</a>
-          <a href="#contacto"  onclick="cerrarMenuMovil()" class="nav-link py-2.5">Contacto</a>
-          <button data-wpp onclick="abrirWhatsApp(); cerrarMenuMovil();" class="btn-orange mt-3 py-3 text-sm w-full">
-            Pedir ahora
-          </button>
+      <div id="mobile-menu" class="md:hidden overflow-hidden max-h-0 transition-all duration-300 bg-white border-t border-gray-100" hidden>
+        <div class="px-5 py-3 flex flex-col gap-1">
+          <nav id="nav-mobile" class="flex flex-col gap-1" aria-label="Principal móvil"></nav>
+          <button type="button" data-wpp class="btn-orange mt-3 py-3 text-sm w-full">Pedir ahora</button>
         </div>
       </div>
     </header>
 
-    <!-- HERO -->
-    <section id="inicio" class="scroll-mt-16 px-5 py-16 text-center">
-      <h2 class="font-display text-2xl font-bold uppercase text-brand-dark">Riko Perros Express</h2>
-      <p class="mt-2 text-sm text-gray-600">Próximamente</p>
-    </section>
+    <main id="contenido">
+      <section id="inicio" class="scroll-mt-16 px-5 py-16 text-center" aria-labelledby="hero-title"></section>
+      <section id="menu" class="scroll-mt-16 px-5 py-16 bg-brand-bg" aria-labelledby="menu-title" hidden></section>
+      <section id="nosotros" class="scroll-mt-16 px-5 py-16" aria-labelledby="nosotros-title" hidden></section>
+      <section id="ubicacion" class="scroll-mt-16 px-5 py-16 bg-brand-bg" aria-labelledby="ubicacion-title" hidden></section>
+      <section id="contacto" class="scroll-mt-16 px-5 py-16" aria-labelledby="contacto-title" hidden></section>
+    </main>
 
-    <!-- MENÚ -->
-    <section id="menu" class="scroll-mt-16 px-5 py-16 text-center bg-brand-bg">
-      <h2 class="font-display text-2xl font-bold uppercase text-brand-dark">Menú</h2>
-      <p class="mt-2 text-sm text-gray-600">Próximamente</p>
-    </section>
+    <!-- Carrito flotante: solo aparece con ítems -->
+    <div id="cart-bar" class="cart-bar" hidden role="region" aria-label="Tu pedido"></div>
 
-    <!-- ¿POR QUÉ ELEGIRNOS? -->
-    <section id="nosotros" class="scroll-mt-16 px-5 py-16 text-center">
-      <h2 class="font-display text-2xl font-bold uppercase text-brand-dark">Nosotros</h2>
-      <p class="mt-2 text-sm text-gray-600">Próximamente</p>
-    </section>
-
-    <!-- UBICACIÓN -->
-    <section id="ubicacion" class="scroll-mt-16 px-5 py-16 text-center bg-brand-bg">
-      <h2 class="font-display text-2xl font-bold uppercase text-brand-dark">Ubicación</h2>
-      <p class="mt-2 text-sm text-gray-600">Próximamente</p>
-    </section>
-
-    <!-- CONTACTO -->
-    <section id="contacto" class="scroll-mt-16 px-5 py-16 text-center">
-      <h2 class="font-display text-2xl font-bold uppercase text-brand-dark">Contacto</h2>
-      <p class="mt-2 text-sm text-gray-600">Próximamente</p>
-    </section>
-
-    <!-- FOOTER -->
     <footer id="footer" class="px-5 py-6 text-center text-xs text-gray-600 border-t border-gray-100">
       <p>Powered by KUKU</p>
     </footer>
 
-    <!-- JS principal -->
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>

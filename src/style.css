@@ -9,6 +9,27 @@
   --color-brand-light: #F97316;
   --color-brand-dark: #1C1C1C;
   --color-brand-bg: #F5F0EB;
+  /* Naranja oscurecido: #E8450A sobre blanco da 3.97:1 y no cumple AA (4.5:1) en texto normal. */
+  --color-brand-accent: #B93A08;
+}
+
+html { scroll-behavior: smooth; }
+body { overflow-x: clip; }
+img { max-width: 100%; height: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid #B93A08;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 /* ── NAVBAR ── */
 #navbar.scrolled {
@@ -31,23 +52,25 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: #E8450A;
+  background: #B93A08;
   transform: scaleX(0);
   transform-origin: center;
   transition: transform 0.2s;
 }
 
 .nav-link:hover {
-  color: #E8450A;
+  color: #B93A08;
 }
 
 .nav-link:hover::after {
   transform: scaleX(1);
 }
 
+/* En @layer components para que las utilidades de Tailwind (hidden, sm:flex) puedan sobrescribirlas. */
+@layer components {
 /* ── BOTÓN NARANJA ── */
 .btn-orange {
-  background: linear-gradient(135deg, #F97316, #E8450A);
+  background: linear-gradient(135deg, #C2410C, #B93A08);
   color: #fff;
   font-weight: 700;
   border-radius: 999px;
@@ -61,3 +84,40 @@
 
 .btn-orange:hover  { opacity: 0.88; }
 .btn-orange:active { transform: scale(0.97); }
+
+.skip-link {
+  position: absolute; left: 8px; top: -48px; z-index: 60;
+  background: #1C1C1C; color: #fff; padding: 8px 14px; border-radius: 8px;
+}
+.skip-link:focus { top: 8px; }
+
+.menu-card { min-width: 0; overflow-wrap: anywhere;
+  background: #fff; border-radius: 16px; padding: 16px;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.08);
+}
+
+.chip {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+  border-radius: 999px; background: #fff; border: 1px solid #d6cfc8;
+  color: #1C1C1C; font-weight: 600; font-size: 0.875rem; text-decoration: none;
+}
+.chip:hover { border-color: #B93A08; color: #B93A08; }
+
+.btn-outline {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  padding: 0 18px; border-radius: 999px; border: 2px solid #B93A08; background: #fff;
+  color: #B93A08; font-weight: 700; font-size: 0.875rem; cursor: pointer;
+}
+.btn-outline:hover { background: #B93A08; color: #fff; }
+
+.link-accent { color: #B93A08; font-weight: 600; text-decoration: underline; }
+
+.cart-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 12px 16px; background: #fff; box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.15);
+}
+.cart-bar[hidden] { display: none; }
+.cart-summary { font-weight: 700; color: #1C1C1C; }
+
+}
