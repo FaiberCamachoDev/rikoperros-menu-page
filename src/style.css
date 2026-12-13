@@ -120,4 +120,9 @@ img { max-width: 100%; height: auto; }
 .cart-bar[hidden] { display: none; }
 .cart-summary { font-weight: 700; color: #1C1C1C; }
 
+/* − cantidad + en la tarjeta: botones de 44 px para el dedo. */
+.qty-stepper { display: inline-flex; align-items: center; gap: 8px; }
+.qty-btn { width: 44px; padding: 0; font-size: 1.25rem; line-height: 1; }
+.qty-value { min-width: 2ch; text-align: center; font-weight: 700; color: #1C1C1C; }
+
 }

@@ -70,6 +70,42 @@ for (const [nombre, viewport] of [['celular', MOVIL], ['escritorio', ESCRITORIO]
       await expect(barra).toBeHidden()
     })
 
+    test('en la tarjeta se suma y se resta de a uno, y en 0 vuelve a "Agregar"', async ({ page }) => {
+      await page.goto('/#menu')
+      const barra = page.getByRole('region', { name: 'Tu pedido' })
+      const tarjeta = page.locator('li.menu-card', { hasText: 'Perro Sencillo' })
+
+      await tarjeta.getByRole('button', { name: 'Agregar Perro Sencillo al pedido' }).click()
+      const grupo = tarjeta.getByRole('group', { name: 'Cantidad de Perro Sencillo' })
+      await expect(grupo).toContainText('1')
+      // El foco sigue en el botón + para poder sumar de nuevo con Enter.
+      await expect(tarjeta.getByRole('button', { name: 'Agregar Perro Sencillo al pedido' })).toBeFocused()
+      await page.keyboard.press('Enter')
+      await expect(grupo).toContainText('2')
+      await expect(barra).toContainText('2 productos')
+      await expect(barra).toContainText('24.000')
+
+      await tarjeta.getByRole('button', { name: 'Quitar un Perro Sencillo del pedido' }).click()
+      await expect(grupo).toContainText('1')
+      await expect(barra).toContainText('1 producto ·')
+      await expect(tarjeta.getByRole('button', { name: 'Quitar un Perro Sencillo del pedido' })).toBeFocused()
+      await page.keyboard.press('Enter')
+      await expect(grupo).toBeHidden()
+      await expect(barra).toBeHidden()
+      await expect(tarjeta.getByRole('button', { name: 'Agregar Perro Sencillo al pedido' })).toHaveText('Agregar')
+      await expect(tarjeta.getByRole('button', { name: 'Agregar Perro Sencillo al pedido' })).toBeFocused()
+      await sinScrollHorizontal(page)
+    })
+
+    test('"Vaciar" deja todas las tarjetas en "Agregar"', async ({ page }) => {
+      await page.goto('/#menu')
+      await page.getByRole('button', { name: 'Agregar Clásica al pedido' }).click()
+      await page.getByRole('button', { name: 'Agregar Perro Sencillo al pedido' }).click()
+      await page.getByRole('button', { name: 'Vaciar' }).click()
+      await expect(page.getByRole('button', { name: /^Quitar un/ })).toHaveCount(0)
+      await expect(page.getByRole('button', { name: 'Agregar Clásica al pedido' })).toHaveText('Agregar')
+    })
+
     test('con el pedido abierto, la barra no tapa el último producto ni el pie', async ({ page }) => {
       await page.goto('/#menu')
       const botones = page.getByRole('button', { name: /^Agregar .* al pedido$/ })
