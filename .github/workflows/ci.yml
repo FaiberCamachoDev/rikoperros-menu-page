@@ -26,3 +26,25 @@ jobs:
           grep -q 'noindex, nofollow' dist/index.html
           grep -q 'preview-badge' dist/index.html
           grep -q 'X-Robots-Tag' dist/_headers
+
+  e2e:
+    # Recorre la página real (build preview con datos de ejemplo) en Chromium: pedido, WhatsApp,
+    # menú móvil, desbordes y accesibilidad. Ver e2e/menu.e2e.js.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7

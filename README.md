@@ -9,6 +9,16 @@ npm run build     # genera dist/
 npm run preview   # sirve dist/
 ```
 
+## Pruebas
+
+```bash
+npm test                          # unitarias (vitest + happy-dom)
+npx playwright install chromium   # una vez
+npm run test:e2e                  # end-to-end en Chromium (Playwright)
+```
+
+`test:e2e` compila en modo preview con `tests/fixtures/site.sample.json`, lo sirve con `vite preview` y recorre la página a 360 px y 1280 px: armar un pedido, el enlace de WhatsApp con el detalle y el total, vaciar, el menú móvil (toque y Escape), que nada desborde a lo ancho, que la barra del pedido no tape el final de la página y axe sin fallas graves. Corre en CI en cada PR a `dev`.
+
 ## Deploy (Cloudflare Pages)
 
 Publicado en https://rikomenu.kukustudio.com.co/ (también https://rikoperros-menu.pages.dev/).
