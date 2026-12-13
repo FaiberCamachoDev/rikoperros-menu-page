@@ -1,16 +1,22 @@
 name: deploy-dev
 
 # Ambiente de pruebas: SOLO push a dev. main (produccion) no pasa por aqui.
-# INACTIVO hasta que exista el destino de pruebas: se activa definiendo la
-# variable de repo CF_PAGES_PROJECT_DEV y los secretos CLOUDFLARE_API_TOKEN y
-# CLOUDFLARE_ACCOUNT_ID (ver README, seccion Ambientes). Decision pendiente de Faiber.
+# Publica en el mismo proyecto Pages de produccion (rikoperros-menu) con
+# --branch=dev: Cloudflare lo trata como preview porque la rama de produccion
+# del proyecto es main. Se ve en https://dev.rikomenu.kukustudio.com.co
+# (y dev.rikoperros-menu.pages.dev). Produccion no cambia.
+# Necesita los secretos de repo CLOUDFLARE_API_TOKEN (permiso Cloudflare Pages: Edit)
+# y CLOUDFLARE_ACCOUNT_ID; sin ellos este job falla.
 on:
   push:
     branches: [dev]
 
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: true
+
 jobs:
   deploy:
-    if: ${{ vars.CF_PAGES_PROJECT_DEV != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,11 +26,17 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run build
+      - name: Build preview (noindex + PREVIEW)
+        run: |
+          npm run build
+          grep -q 'noindex, nofollow' dist/index.html
+          grep -q 'X-Robots-Tag' dist/_headers
         env:
           PUBLIC_ENV: preview
-      - name: Publicar en el destino de pruebas
-        run: npx --yes wrangler@4 pages deploy dist --project-name="${{ vars.CF_PAGES_PROJECT_DEV }}" --branch=dev
+          # Opcional: JSON de prueba, p. ej. tests/fixtures/site.sample.json
+          SITE_DATA: ${{ vars.DEV_SITE_DATA }}
+      - name: Publicar en dev.rikomenu.kukustudio.com.co
+        run: npx --yes wrangler@4 pages deploy dist --project-name=rikoperros-menu --branch=dev
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
