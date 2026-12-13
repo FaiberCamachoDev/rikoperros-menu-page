@@ -26,7 +26,9 @@ Publicado en https://rikomenu.kukustudio.com.co/ (también https://rikoperros-me
 - Proyecto Cloudflare Pages: `rikoperros-menu` (cuenta KUKU), direct upload (sin build en Cloudflare).
 - DNS: CNAME `rikomenu` -> `rikoperros-menu.pages.dev` con proxy.
 
-Para actualizar:
+Para actualizar: fusionar `dev` en `main`. `.github/workflows/deploy-prod.yml` se dispara con cada push a `main`, corre los tests, compila sin `PUBLIC_ENV` (falla si el build trae noindex o PREVIEW) y publica con `wrangler pages deploy --project-name=rikoperros-menu --branch=main`. Usa los mismos secretos que el deploy de dev.
+
+Subida manual, solo como respaldo:
 
 1. `npm ci && npm run build`
 2. En el proyecto `rikoperros-menu`: "Create deployment" y subir `dist/`.
@@ -37,7 +39,7 @@ Si se sube como zip, crearlo con `tar -a -c -f menu.zip -C dist .` (rutas con `/
 
 | Rama | Ambiente | Build | Destino |
 |---|---|---|---|
-| `main` | Produccion | `npm run build` | Cloudflare Pages `rikoperros-menu` (subida manual de `dist/`, ver Deploy) |
+| `main` | Produccion | `npm run build` | Cloudflare Pages `rikoperros-menu`, rama `main` (automatico en cada push a `main`, ver Deploy) |
 | `dev` | Pruebas | `PUBLIC_ENV=preview npm run build` | Cloudflare Pages `rikoperros-menu`, rama `dev`: https://dev.rikomenu.kukustudio.com.co (automatico en cada push a `dev`) |
 
 `PUBLIC_ENV=preview` marca el build como no productivo. Con esa variable el build:
@@ -58,7 +60,7 @@ CI (`.github/workflows/ci.yml`): en PR hacia `dev` corre tests y compila ambos m
 - Secretos de repo: `CLOUDFLARE_API_TOKEN` (token con solo Cloudflare Pages: Edit) y `CLOUDFLARE_ACCOUNT_ID`.
 - Variable opcional `DEV_SITE_DATA` (p. ej. `tests/fixtures/site.sample.json`) para ver el menu con datos de ejemplo en dev.
 
-Produccion sigue siendo manual desde `main` (ver Deploy). No se usa Vercel.
+Produccion se publica sola desde `main` (ver Deploy). No se usa Vercel.
 
 ## Contenido
 

@@ -1,0 +1,37 @@
+name: deploy-prod
+
+# Produccion: SOLO push a main (es decir, cuando se fusiona dev -> main).
+# Publica en el proyecto Pages rikoperros-menu como produccion (rama main),
+# lo que se ve en https://rikomenu.kukustudio.com.co. Reemplaza la subida
+# manual de dist/. No hay disparo manual a proposito.
+# Usa los mismos secretos que deploy-dev: CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID.
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Build de produccion (sin noindex ni PREVIEW)
+        run: |
+          npm run build
+          if grep -q 'noindex' dist/index.html; then echo "El build de produccion trae noindex"; exit 1; fi
+          if grep -q 'PREVIEW' dist/index.html; then echo "El build de produccion trae la etiqueta PREVIEW"; exit 1; fi
+          test -f dist/sitemap.xml
+      - name: Publicar en rikomenu.kukustudio.com.co
+        run: npx --yes wrangler@4 pages deploy dist --project-name=rikoperros-menu --branch=main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
