@@ -28,7 +28,7 @@ Si se sube como zip, crearlo con `tar -a -c -f menu.zip -C dist .` (rutas con `/
 | Rama | Ambiente | Build | Destino |
 |---|---|---|---|
 | `main` | Produccion | `npm run build` | Cloudflare Pages `rikoperros-menu` (subida manual de `dist/`, ver Deploy) |
-| `dev` | Pruebas | `PUBLIC_ENV=preview npm run build` | Pendiente (ver abajo) |
+| `dev` | Pruebas | `PUBLIC_ENV=preview npm run build` | Cloudflare Pages `rikoperros-menu`, rama `dev`: https://dev.rikomenu.kukustudio.com.co (automatico en cada push a `dev`) |
 
 `PUBLIC_ENV=preview` marca el build como no productivo. Con esa variable el build:
 
@@ -40,14 +40,15 @@ Sin la variable (o con otro valor) el build es identico al de produccion: nada d
 
 CI (`.github/workflows/ci.yml`): en PR hacia `dev` corre tests y compila ambos modos, verificando que produccion no tenga noindex ni PREVIEW y que preview si.
 
-### Deploy de dev (pendiente de decision)
+### Deploy de dev
 
-`.github/workflows/deploy-dev.yml` se dispara solo con push a `dev`, compila en modo preview y publica con `wrangler pages deploy`. Esta inactivo hasta que se defina la variable de repo `CF_PAGES_PROJECT_DEV`. Falta, en Cloudflare, uno de:
+`.github/workflows/deploy-dev.yml` se dispara solo con push a `dev`, compila en modo preview y publica con `wrangler pages deploy --project-name=rikoperros-menu --branch=dev`. Como la rama de produccion del proyecto es `main`, Cloudflare lo publica como preview y produccion no cambia.
 
-1. Proyecto Pages aparte (p. ej. `rikoperros-menu-dev`, dominio `*.pages.dev`): el aislamiento mas limpio.
-2. Reusar `rikoperros-menu` con `--branch=dev`: Cloudflare lo publica como preview (`dev.rikoperros-menu.pages.dev`) sin tocar produccion mientras la rama de produccion del proyecto siga siendo `main`.
+- URL de pruebas: https://dev.rikomenu.kukustudio.com.co (dominio propio del proyecto Pages, CNAME a `dev.rikoperros-menu.pages.dev`).
+- Secretos de repo: `CLOUDFLARE_API_TOKEN` (token con solo Cloudflare Pages: Edit) y `CLOUDFLARE_ACCOUNT_ID`.
+- Variable opcional `DEV_SITE_DATA` (p. ej. `tests/fixtures/site.sample.json`) para ver el menu con datos de ejemplo en dev.
 
-Ademas, secretos de repo `CLOUDFLARE_API_TOKEN` (permiso Pages: Edit) y `CLOUDFLARE_ACCOUNT_ID`. Produccion sigue siendo manual desde `main`.
+Produccion sigue siendo manual desde `main` (ver Deploy). No se usa Vercel.
 
 ## Contenido
 
