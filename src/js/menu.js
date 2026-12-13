@@ -65,7 +65,9 @@ function renderMenu() {
             h('h4', { class: 'font-semibold text-brand-dark break-words min-w-0' }, it.name),
             priced && h('span', { class: 'font-bold text-brand-accent whitespace-nowrap' }, formatCOP(it.price, b.currency))),
           it.description && h('p', { class: 'mt-1 text-sm text-gray-700' }, it.description),
-          priced && h('button', { type: 'button', class: 'btn-outline mt-3', 'data-add': it.id, 'aria-label': `Agregar ${it.name} al pedido` }, 'Agregar')
+          // cart.js cambia este contenedor por los botones − cantidad + cuando el ítem ya está en el pedido.
+          priced && h('div', { class: 'mt-3', 'data-qty-for': it.id },
+            h('button', { type: 'button', class: 'btn-outline', 'data-add': it.id, 'aria-label': `Agregar ${it.name} al pedido` }, 'Agregar'))
         )
       }))))
   }
