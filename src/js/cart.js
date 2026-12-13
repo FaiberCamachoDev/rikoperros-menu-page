@@ -15,11 +15,17 @@ export const cartLines = () =>
 
 export const cartTotal = () => cartLines().reduce((s, l) => s + l.qty * l.price, 0)
 
+// La barra es fija abajo: mientras se ve, el body reserva su alto para que no tape el pie ni los últimos botones.
+const reservarEspacio = () => {
+  document.body.style.paddingBottom = bar.hidden ? '' : `${bar.offsetHeight}px`
+}
+if (typeof ResizeObserver === 'function') new ResizeObserver(reservarEspacio).observe(bar)
+
 function render() {
   const lines = cartLines()
   bar.hidden = lines.length === 0
   bar.replaceChildren()
-  if (!lines.length) return
+  if (!lines.length) return reservarEspacio()
   const count = lines.reduce((s, l) => s + l.qty, 0)
   put(bar,
     h('p', { class: 'cart-summary', 'aria-live': 'polite' },
@@ -27,6 +33,7 @@ function render() {
     h('div', { class: 'flex gap-2' },
       h('button', { type: 'button', class: 'btn-outline', 'data-cart-clear': '' }, 'Vaciar'),
       h('button', { type: 'button', class: 'btn-orange px-5 py-2 text-sm', 'data-wpp': '' }, 'Pedir por WhatsApp')))
+  reservarEspacio()
   document.dispatchEvent(new CustomEvent('cart:rendered'))
 }
 
